@@ -95,3 +95,6 @@ While this calculation provides a good starting point, it does not account for t
 ## Conclusion
 
 The simplified model provides a quick and practical way to estimate the minimum charging price required to justify using the battery. However, for a more accurate assessment, additional factors such as DoD, energy conversion losses, and real-world operating conditions should be included in a more comprehensive analysis.
+
+### References
+https://smart-home-guide.dk/index.php/2024/11/10/opladning-af-husbatteri/
