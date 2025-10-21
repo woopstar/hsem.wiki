@@ -5,7 +5,7 @@
 * HSEM version 4.0.0 or later.
 
 ## Preview
-<img width="766" height="107" alt="image" src="https://github.com/user-attachments/assets/8b1b93bc-3000-4c85-8adb-99062aa6ecb4" />
+<img width="767" height="110" alt="image" src="https://github.com/user-attachments/assets/ab25564a-2930-400b-b144-52539edbdbbc" />
 
 ## Apexchart code
 ```yaml
