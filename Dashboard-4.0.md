@@ -2,10 +2,10 @@
 
 ## Requirements
 * Apexchart
-* HSEM version 3.0.0-beta2 or later.
+* HSEM version 4.0.0 or later.
 
 ## Preview
-<img width="940" alt="image" src="https://github.com/user-attachments/assets/751a07aa-c4b1-48a0-a9f9-a297497546a4" />
+<img width="766" height="107" alt="image" src="https://github.com/user-attachments/assets/8b1b93bc-3000-4c85-8adb-99062aa6ecb4" />
 
 ## Apexchart code
 ```yaml
