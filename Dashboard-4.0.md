@@ -9,174 +9,6 @@
 
 ## Apexchart code
 ```yaml
-type: custom:apexcharts-card
-update_interval: 5m
-experimental:
-disable_config_validation: true
-grid_options:
-columns: full
-layout_options:
-grid_columns: 3
-grid_rows: 1
-header:
-show: false
-graph_span: 48h
-span:
-start: day
-now:
-show: true
-color: red
-label: Now
-apex_config:
-chart:
-height: 120
-stroke:
-curve: stepline
-xaxis:
-labels:
-  format: HH
-  rotate: -45
-  rotateAlways: true
-  hideOverlappingLabels: true
-  style:
-    fontSize: 10
-    fontWeight: 500
-yaxis:
-show: false
-min: 0
-max: 1
-tickAmount: 1
-series:
-- name: Batteries Charge From Grid
-entity: sensor.hsem_workingmode_sensor
-attribute: hourly_recommendations
-type: area
-opacity: 1
-show:
-  legend_value: false
-data_generator: >
-  const rows =
-  (Array.isArray(entity.attributes.hourly_recommendations) ?
-  entity.attributes.hourly_recommendations : [])
-    .slice()
-    .sort((a,b) => new Date(a.start) - new Date(b.start));
-  const out = []; rows.forEach(({ start, end, recommendation })
-  => {
-    const s = new Date(start).getTime();
-    const e = new Date(end).getTime();
-    const on = recommendation === 'batteries_charge_grid' ? 1 : null;
-    out.push([s, on], [e, on]);
-  }); return out;
-color: '#ef4444'
-- name: Batteries Charge From Solar
-entity: sensor.hsem_workingmode_sensor
-attribute: hourly_recommendations
-type: area
-opacity: 1
-show:
-  legend_value: false
-data_generator: >
-  const rows =
-  (Array.isArray(entity.attributes.hourly_recommendations) ?
-  entity.attributes.hourly_recommendations : [])
-    .slice()
-    .sort((a,b) => new Date(a.start) - new Date(b.start));
-  const out = []; rows.forEach(({ start, end, recommendation })
-  => {
-    const s = new Date(start).getTime();
-    const e = new Date(end).getTime();
-    const on = recommendation === 'batteries_charge_solar' ? 1 : null;
-    out.push([s, on], [e, on]);
-  }); return out;
-color: '#22c55e'
-- name: Batteries Discharge Mode
-entity: sensor.hsem_workingmode_sensor
-attribute: hourly_recommendations
-type: area
-opacity: 1
-show:
-  legend_value: false
-data_generator: >
-  const rows =
-  (Array.isArray(entity.attributes.hourly_recommendations) ?
-  entity.attributes.hourly_recommendations : [])
-    .slice()
-    .sort((a,b) => new Date(a.start) - new Date(b.start));
-  const out = []; rows.forEach(({ start, end, recommendation })
-  => {
-    const s = new Date(start).getTime();
-    const e = new Date(end).getTime();
-    const on = recommendation === 'batteries_discharge_mode' ? 1 : null;
-    out.push([s, on], [e, on]);
-  }); return out;
-color: '#f59e0b'
-- name: Batteries Wait Mode
-entity: sensor.hsem_workingmode_sensor
-attribute: hourly_recommendations
-type: area
-opacity: 1
-show:
-  legend_value: false
-data_generator: >
-  const rows =
-  (Array.isArray(entity.attributes.hourly_recommendations) ?
-  entity.attributes.hourly_recommendations : [])
-    .slice()
-    .sort((a,b) => new Date(a.start) - new Date(b.start));
-  const out = []; rows.forEach(({ start, end, recommendation })
-  => {
-    const s = new Date(start).getTime();
-    const e = new Date(end).getTime();
-    const on = recommendation === 'batteries_wait_mode' ? 1 : null;
-    out.push([s, on], [e, on]);
-  }); return out;
-color: '#8b5cf6'
-- name: EV Smart Charging
-entity: sensor.hsem_workingmode_sensor
-attribute: hourly_recommendations
-type: area
-opacity: 1
-show:
-  legend_value: false
-data_generator: >
-  const rows =
-  (Array.isArray(entity.attributes.hourly_recommendations) ?
-  entity.attributes.hourly_recommendations : [])
-    .slice()
-    .sort((a,b) => new Date(a.start) - new Date(b.start));
-  const out = []; rows.forEach(({ start, end, recommendation })
-  => {
-    const s = new Date(start).getTime();
-    const e = new Date(end).getTime();
-    const on = recommendation === 'ev_smart_charging' ? 1 : null;
-    out.push([s, on], [e, on]);
-  }); return out;
-color: '#3b82f6'
-- name: Time Passed
-entity: sensor.hsem_workingmode_sensor
-attribute: hourly_recommendations
-type: area
-opacity: 1
-show:
-  legend_value: false
-data_generator: >
-  const rows =
-  (Array.isArray(entity.attributes.hourly_recommendations) ?
-  entity.attributes.hourly_recommendations : [])
-    .slice()
-    .sort((a,b) => new Date(a.start) - new Date(b.start));
-  const out = []; rows.forEach(({ start, end, recommendation })
-  => {
-    const s = new Date(start).getTime();
-    const e = new Date(end).getTime();
-    const on = recommendation === 'time_passed' ? 1 : null;
-    out.push([s, on], [e, on]);
-  }); return out;
-color: '#d1d5db'
-```
-
-Full dashboard:
-```yaml
 views:
   - title: HSEM
     badges: []
@@ -748,6 +580,59 @@ views:
                     const e = new Date(end).getTime();
                     out.push([s, avg_house_consumption], [e, avg_house_consumption]);
                   }); return out;
+          - type: custom:apexcharts-card
+            update_interval: 5m
+            header:
+              show: true
+              title: export_price
+            graph_span: 48h
+            span:
+              start: day
+            now:
+              show: true
+              color: red
+              label: Now
+            apex_config:
+              chart:
+                height: 180
+              stroke:
+                curve: stepline
+                width: 1
+              markers:
+                size: 0
+              xaxis:
+                labels:
+                  format: HH
+                  rotate: -45
+                  rotateAlways: true
+                  hideOverlappingLabels: true
+                  style:
+                    fontSize: 10
+                    fontWeight: 500
+              yaxis:
+                decimalsInFloat: 3
+                opposite: true
+            series:
+              - name: export_price
+                entity: sensor.hsem_workingmode_sensor
+                attribute: hourly_recommendations
+                type: line
+                color: yellow
+                float_precision: 3
+                show:
+                  legend_value: false
+                data_generator: >
+                  const rows =
+                  (Array.isArray(entity.attributes.hourly_recommendations) ?
+                  entity.attributes.hourly_recommendations : [])
+                    .slice()
+                    .sort((a,b) => new Date(a.start) - new Date(b.start));
+                  const out = []; rows.forEach(({ start, end, export_price }) =>
+                  {
+                    const s = new Date(start).getTime();
+                    const e = new Date(end).getTime();
+                    out.push([s, export_price], [e, export_price]);
+                  }); return out;
       - type: grid
         cards:
           - type: custom:apexcharts-card
@@ -905,6 +790,59 @@ views:
                     const s = new Date(start).getTime();
                     const e = new Date(end).getTime();
                     out.push([s, solcast_pv_estimate], [e, solcast_pv_estimate]);
+                  }); return out;
+          - type: custom:apexcharts-card
+            update_interval: 5m
+            header:
+              show: true
+              title: import_price
+            graph_span: 48h
+            span:
+              start: day
+            now:
+              show: true
+              color: red
+              label: Now
+            apex_config:
+              chart:
+                height: 180
+              stroke:
+                curve: stepline
+                width: 1
+              markers:
+                size: 0
+              xaxis:
+                labels:
+                  format: HH
+                  rotate: -45
+                  rotateAlways: true
+                  hideOverlappingLabels: true
+                  style:
+                    fontSize: 10
+                    fontWeight: 500
+              yaxis:
+                decimalsInFloat: 3
+                opposite: true
+            series:
+              - name: import_price
+                entity: sensor.hsem_workingmode_sensor
+                attribute: hourly_recommendations
+                type: line
+                color: yellow
+                float_precision: 3
+                show:
+                  legend_value: false
+                data_generator: >
+                  const rows =
+                  (Array.isArray(entity.attributes.hourly_recommendations) ?
+                  entity.attributes.hourly_recommendations : [])
+                    .slice()
+                    .sort((a,b) => new Date(a.start) - new Date(b.start));
+                  const out = []; rows.forEach(({ start, end, import_price }) =>
+                  {
+                    const s = new Date(start).getTime();
+                    const e = new Date(end).getTime();
+                    out.push([s, import_price], [e, import_price]);
                   }); return out;
     type: sections
     max_columns: 2
