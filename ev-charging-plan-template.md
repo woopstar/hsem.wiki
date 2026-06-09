@@ -1,98 +1,100 @@
-# HSEM EV Optimal Charging Plan
+# EV Optimal Charging Plan (Legacy Template)
 
-This page describes the HSEM EV Optimal Charging Plan template sensor for Home Assistant.  
-It builds a cost‑optimal charging plan for your EV based on:
+> **Note:** This is a legacy Home Assistant template sensor provided as a user reference. HSEM now includes a native EV planner (`hsem-ev-charge-plan` service) that handles optimal charging natively. This template is kept for users who prefer a standalone template-based approach.
 
-- Household consumption  
-- Solar production (net consumption)  
-- Dynamic energy prices and tariffs  
-- Your EV’s current state of charge and charging deadline
+This page describes a cost‑optimal charging plan template sensor for Home Assistant based on:
+
+- Household consumption
+- Solar production (net consumption)
+- Dynamic energy prices and tariffs
+- Your EV's current state of charge and charging deadline
 
 The sensor exposes:
 
-- A simple state you can use in automations (`charging`, `waiting`, `not_connected`, etc.)  
+- A simple state you can use in automations (`charging`, `waiting`, `not_connected`, etc.)
 - A detailed `charging_slots` attribute with per‑slot cost and solar data
 
-***
+---
 
 ## Prerequisites
 
 You need the following entities in Home Assistant:
 
-- EV charging control  
-  - `binary_sensor.go_echarger_222819_car`  
-    - `on` when the car is connected to the charger  
-- EV state of charge  
-  - `sensor.audi_e_tron_state_of_charge` (current SoC in percent)  
-- EV charging target and end time  
-  - `input_number.audi_e_tron_charging_target` (target SoC, for example 80)  
-  - `input_datetime.audi_e_tron_charge_end_time` (latest time the car must be ready)  
-- Smart charging toggle  
-  - `input_boolean.audi_e_tron_smart_charging`  
-- HSEM working mode sensor (from the HSEM integration)  
-  - `sensor.hsem_workingmode_sensor` with attributes:  
-    - `recommendation_interval_minutes` (slot length, default 15)  
-    - `hourly_recommendations` (list of time slots with prices and net load)
+| Entity | Purpose |
+|---|---|
+| `binary_sensor.go_echarger_222819_car` | `on` when the car is connected to the charger |
+| `sensor.audi_e_tron_state_of_charge` | Current SoC in percent |
+| `input_number.audi_e_tron_charging_target` | Target SoC (e.g., 80) |
+| `input_datetime.audi_e_tron_charge_end_time` | Latest time the car must be ready |
+| `input_boolean.audi_e_tron_smart_charging` | Smart charging toggle |
+| `sensor.hsem_workingmode_sensor` | HSEM working mode sensor with `hourly_recommendations` |
 
 The `hourly_recommendations` items must contain at least:
 
-- `start` and `end` (datetimes)  
-- `import_price` (price per kWh including tariffs)  
+- `start` and `end` (datetimes)
+- `import_price` (price per kWh including tariffs)
 - `estimated_net_consumption` (kWh, house load minus solar, negative = surplus)
 
-***
+---
 
-## Concept overview
+## Concept Overview
 
 The template sensor solves one problem:
 
-> “Given my current SoC, target SoC, deadline, prices, and solar forecast, in which time slots should I charge to minimize imported energy cost?”
+> "Given my current SoC, target SoC, deadline, prices, and solar forecast, in which time slots should I charge to minimize imported energy cost?"
 
 It does this by:
 
-1. Estimating how many kWh your EV needs to reach the target SoC  
-2. Looking at all future slots between now and your deadline  
-3. Calculating for each slot:  
-   - How many kWh the car can take in that slot  
-   - How much of that is covered by solar surplus  
-   - How much must be imported from the grid  
-   - What the cost of that import will be  
-4. Sorting the slots by effective cost  
-5. Picking the cheapest slots until the required kWh are covered  
-6. Exposing those as `charging_slots` and switching state between `charging` and `waiting` based on current time
+1. **Estimating** how many kWh your EV needs to reach the target SoC
+2. **Looking at** all future slots between now and your deadline
+3. **Calculating** for each slot:
+   - How many kWh the car can take in that slot
+   - How much of that is covered by solar surplus
+   - How much must be imported from the grid
+   - What the cost of that import will be
+4. **Sorting** the slots by effective cost
+5. **Picking** the cheapest slots until the required kWh are covered
+6. **Exposing** those as `charging_slots` and switching state between `charging` and `waiting`
 
-This means the plan:
-
-- Prefers slots with solar surplus  
-- Prefers cheap grid prices  
-- Respects your end‑time deadline  
+The plan:
+- Prefers slots with solar surplus
+- Prefers cheap grid prices
+- Respects your end‑time deadline
 - Adjusts dynamically as SoC or forecasts change
 
-***
+---
 
-## Entities created by this template
+## Entities Created
 
-The template creates one main sensor:
+The template creates one sensor:
 
-- `sensor.hsem_ev_optimal_charging_plan`  
-  - State (string):  
-    - `not_connected` – car not plugged in  
-    - `smart_charging_disabled` – smart charging boolean is off  
-    - `fully_charged` – current SoC ≥ target SoC  
-    - `charging` – we are inside a selected charging slot  
-    - `waiting` – connected and not full, but outside selected slots  
-  - Attributes:  
-    - `smart_charging` (boolean)  
-    - `battery_capacity_kwh` (fixed, for example 86.5)  
-    - `charge_power_kw` (fixed, for example 10.6)  
-    - `current_soc` (float)  
-    - `target_soc` (float)  
-    - `ev_connected` (boolean)  
-    - `total_kwh_needed` (float)  
-    - `deadline` (datetime)  
-    - `charging_slots` (list of objects)
+**`sensor.hsem_ev_optimal_charging_plan`**
 
-Each `charging_slots` item looks like:
+**State** (string):
+
+| State | Meaning |
+|---|---|
+| `not_connected` | Car not plugged in |
+| `smart_charging_disabled` | Smart charging boolean is off |
+| `fully_charged` | Current SoC ≥ target SoC |
+| `charging` | Inside a selected charging slot |
+| `waiting` | Connected and not full, but outside selected slots |
+
+**Attributes:**
+
+| Attribute | Type | Description |
+|---|---|---|
+| `smart_charging` | boolean | Smart charging toggle state |
+| `battery_capacity_kwh` | float | Fixed EV battery capacity |
+| `charge_power_kw` | float | Fixed charging power |
+| `current_soc` | float | Current state of charge |
+| `target_soc` | float | Target state of charge |
+| `ev_connected` | boolean | EV connection status |
+| `total_kwh_needed` | float | Energy needed to reach target |
+| `deadline` | datetime | Latest charging deadline |
+| `charging_slots` | list | Planned charging slots (see below) |
+
+Each `charging_slots` item:
 
 ```json
 {
@@ -106,16 +108,11 @@ Each `charging_slots` item looks like:
 }
 ```
 
-You can use this both for:
+---
 
-- Simple on/off control: use the state `charging` vs `waiting`  
-- Advanced dashboards: show the planned slots, cost, and solar coverage
+## Template Sensor YAML
 
-***
-
-## Template sensor YAML
-
-Add this to your `configuration.yaml` (or `template:` include file):
+Add this to your `configuration.yaml` (or `template:` include file). **Adjust** entity IDs, `battery_capacity_kwh`, and `charge_power_kw` to match your setup.
 
 ```yaml
 template:
@@ -258,53 +255,27 @@ template:
             {%- endif %}
 ```
 
-Adjust:
+---
 
-- `battery_capacity_kwh` and `charge_power_kw` to match your car  
-- Entity IDs to match your setup
+## How the Calculation Works (Step-by-Step)
 
-***
+1. **Total energy needed** — uses current SoC, target SoC, and `battery_capacity_kwh`. Example: SoC 40 → target 80 on 86.5 kWh battery → `((80 − 40) / 100) × 86.5 ≈ 34.6 kWh`
 
-## How the calculation works (step‑by‑step)
+2. **Deadline handling** — reads `input_datetime`. If today's time has passed, shifts deadline to tomorrow (+86400 seconds).
 
-1. Total energy needed  
-   - Uses current SoC, target SoC, and `battery_capacity_kwh`  
-   - Example: SoC 40 → target 80 on 86.5 kWh battery  
-     - Needed = \((80 − 40) / 100 × 86.5 ≈ 34.6\) kWh  
+3. **Slot selection window** — takes all `hourly_recommendations` where slot end is after now and before/at deadline.
 
-2. Deadline handling  
-   - Reads `input_datetime.audi_e_tron_charge_end_time`  
-   - If today’s time has passed, shifts deadline to tomorrow (adds 86400 seconds)  
+4. **Solar and net consumption** — `solar_surplus = max(-net, 0)`
 
-3. Slot selection window  
-   - Takes all `hourly_recommendations` where:  
-     - Slot end is after now  
-     - Slot end is before or at the deadline  
+5. **Slot charging capacity** — `kwh_per_slot = charge_power_kw × (interval_minutes / 60)`. If slot is partially passed, scales by remaining minutes.
 
-4. Solar and net consumption  
-   - Uses `estimated_net_consumption` from HSEM  
-   - If net is negative, you have solar surplus  
-   - `solar_surplus = max(-net, 0)`  
+6. **Import need and cost** — `import_needed_kwh = max(kwh_per_slot − solar_surplus, 0)`, `estimated_cost = import_needed_kwh × import_price`
 
-5. Slot charging capacity  
-   - Uses `charge_power_kw` and `recommendation_interval_minutes`  
-   - `kwh_per_slot = charge_power_kw × (interval_minutes / 60)`  
-   - If the slot is already partially passed, scales by remaining minutes in that slot  
+7. **Optimal schedule** — sorts slots by `effective_cost`, picks cheapest until total kWh ≥ needed, outputs sorted by `start`.
 
-6. Import need and cost  
-   - `import_needed_kwh = max(kwh_per_slot − solar_surplus, 0)`  
-   - `estimated_cost = import_needed_kwh × import_price`  
+---
 
-7. Optimal schedule  
-   - Sorts all candidate slots by `effective_cost` (here equal to `import_price`)  
-   - Picks the cheapest ones until total kWh ≥ `total_kwh_needed`  
-   - Outputs them as `charging_slots` sorted by `start`
-
-***
-
-## Example automation to control the charger
-
-A simple example using the sensor state:
+## Example Automation
 
 ```yaml
 automation:
