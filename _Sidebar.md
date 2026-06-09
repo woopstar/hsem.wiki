@@ -9,7 +9,8 @@
 - [Planner Technical Guide](planner-guide) — How the planner works with worked examples
 - [Cost Function Math](cost-function-math) — Complete mathematical formulation of the 8-term cost function
 - [Energy Accounting](energy-accounting) — Physical energy flow model, SoC simulation, efficiency math
-- [Candidate Generation](candidate-generation) — How candidates are generated, assumptions, partial-SoC, MILP
+- [Candidate Generation](candidate-generation) — How candidates are generated, assumptions, partial-SoC
+- [MILP Optimization](milp-optimization) — Full LP formulation, variable layout, constraints, and solver pipeline
 - [Consumption Prediction](consumption-prediction) — Weighted-average model, IQR outlier detection, spike suppression
 - [Safety Modes](safety-modes) — Degraded mode, read-only gate, write-verify applier, runtime resolver
 - [Price Scaling](price-scaling) — EDS price scaling, eds_share conversion factor
