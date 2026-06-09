@@ -26,10 +26,10 @@
 
 ## Architecture Decision Records
 
-- [ADR Index](adr/index)
-- [adr-001-planner-extraction](adr/adr-001-planner-extraction)
-- [adr-002-slot-model](adr/adr-002-slot-model)
-- [adr-003-cost-scoring](adr/adr-003-cost-scoring)
-- [adr-004-inverter-safety](adr/adr-004-inverter-safety)
-- [adr-005-forecast-confidence](adr/adr-005-forecast-confidence)
+- [ADR Index](architecture-decision-records)
+- [adr-001-planner-extraction](adr-001-planner-extraction)
+- [adr-002-slot-model](adr-002-slot-model)
+- [adr-003-cost-scoring](adr-003-cost-scoring)
+- [adr-004-inverter-safety](adr-004-inverter-safety)
+- [adr-005-forecast-confidence](adr-005-forecast-confidence)
 
