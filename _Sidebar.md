@@ -19,6 +19,7 @@
 - [Dashboard Setup](dashboard-setup) — Step-by-step ApexCharts dashboard with full YAML, layout reference, and troubleshooting
 - [Config Flow Reference](config-flow-reference) — Every config/options flow step and field
 - [EV Charge Plan Setup](ev-charge-plan-setup) — EV planned load configuration guide
+- [EV Surplus Charging Automation](ev-surplus-charging-automation) — Wire your physical EV charger (go-e, Easee, Zaptec) to follow HSEM surplus recommendations
 - [EV Optimal Charging Template](ev-optimal-charging-template) — Legacy Home Assistant template sensor for cost-optimal EV charging
 - [Forecast Accuracy Tracking](forecast-accuracy-tracking) — Forecast vs actual tracking system
 - [Huawei Entities](huawei_entities) — Canonical HA entity ID reference
