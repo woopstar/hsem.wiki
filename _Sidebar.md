@@ -34,4 +34,5 @@
 - [adr-003-cost-scoring](adr-003-cost-scoring)
 - [adr-004-inverter-safety](adr-004-inverter-safety)
 - [adr-005-forecast-confidence](adr-005-forecast-confidence)
+- [adr-006-solar-correction](adr-006-solar-correction)
 
