@@ -14,7 +14,7 @@
 - [Consumption Prediction](consumption-prediction) — Weighted-average model, IQR outlier detection, spike suppression
 - [Safety Modes](safety-modes) — Degraded mode, read-only gate, write-verify applier, runtime resolver
 - [Price Scaling](price-scaling) — EDS price scaling, eds_share conversion factor
-- [Services Reference](services-reference) — All 4 HSEM services with examples
+- [Services Reference](services-reference) — All 5 HSEM services with examples
 - [Sensors Reference](sensors-reference) — Complete entity reference: all sensor, select, switch, number, and time entities
 - [Dashboard Setup](dashboard-setup) — Step-by-step ApexCharts dashboard with full YAML, layout reference, and troubleshooting
 - [Config Flow Reference](config-flow-reference) — Every config/options flow step and field
