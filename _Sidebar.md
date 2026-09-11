@@ -2,8 +2,8 @@
 
 ## Quick Reference
 
-- [Home](Home) — User-facing overview: features, FAQ, working modes, battery schedules, excess export, consumption sensors
-- [Battery Charging Economics](battery-charging-economics) — How to calculate the minimum charging price for a battery schedule
+- [Home](Home) — User-facing overview: features, FAQ, working modes, excess export, consumption sensors
+- [Battery Charging Economics](battery-charging-economics) — How to calculate the minimum charging price for your battery
 - [Architecture Overview](architecture-overview) — System context, layered architecture, module map, planning pipeline
 - [Planner Specification](planner-spec) — **Normative** — all planner invariants, rules, and constraints
 - [Planner Technical Guide](planner-guide) — How the planner works with worked examples
