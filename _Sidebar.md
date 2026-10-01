@@ -25,6 +25,8 @@
 - [Huawei Entities](huawei_entities) — Canonical HA entity ID reference
 - [Troubleshooting Guide](troubleshooting-guide) — Diagnose and fix common problems: missing data, wrong prices, write failures, battery behaviour
 - [Quality Checks](quality-checks) — Static quality tools and CI configuration
+- [Planner Backtest Harness](backtest-harness) — Replay recorded production cycles offline and check them against the planner spec
+- [Backtest Runbook](backtest-runbook) — Collect a live corpus and actuals, then replay them — the commands to redo a backtest
 
 ## Architecture Decision Records
 
