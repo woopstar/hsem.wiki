@@ -13,6 +13,7 @@
 - [MILP Optimization](milp-optimization) — Full LP formulation, variable layout, constraints, and solver pipeline
 - [Consumption Prediction](consumption-prediction) — Weighted-average model, IQR outlier detection, spike suppression
 - [Safety Modes](safety-modes) — Degraded mode, read-only gate, write-verify applier, runtime resolver
+- [Price Attributes](price-attributes) — Which price attributes hold published prices and which hold predictions, per integration
 - [Price Scaling](price-scaling) — EDS price cadence auto-detection and raw pass-through
 - [Services Reference](services-reference) — All 5 HSEM services with examples
 - [Sensors Reference](sensors-reference) — Complete entity reference: all sensor, select, switch, number, and time entities
